@@ -183,14 +183,28 @@ footer.band{border-top:1px solid var(--line);padding-top:20px;padding-bottom:28p
 
 <section class="band" id="system"><div class="wrap">
 <h2>Proposed system</h2>
-<p>The HUHT system keeps one linked record for every school, class, skill, child and staff member. Staff use one phone app. Schools, class teachers and parents use WhatsApp, so they install nothing. The unit of work is a class and skill pair, such as Class IV pottery. Each school and child gets three scores, and the system never blends them into one number. The system name is not settled.</p>
-<div class="dg" role="img" aria-label="Staff phone app and WhatsApp both feed one linked record">
-<div class="node"><span class="tag">Channel</span><h3>Staff phone app</h3><ul><li>Program managers</li><li>Artisans</li><li>Data PM</li><li>Program lead</li></ul></div>
-<div class="ar"><span class="h">&#8594;</span><span class="v">&#8595;</span></div>
-<div class="node core"><span class="tag">Record</span><h3>One linked record</h3><p style="font-size:15px;margin:0 0 6px">Every entry lands here. Levels roll up from the unit of work:</p><ul class="lv"><li>Class and skill</li><li>Class</li><li>Skill in school</li><li>School</li></ul></div>
-<div class="ar"><span class="h">&#8592;</span><span class="v">&#8593;</span></div>
-<div class="node"><span class="tag">Channel</span><h3>WhatsApp</h3><ul><li>School heads</li><li>Class teachers</li><li>Parents</li></ul></div>
+<style>#system .lead{font-size:19px;max-width:820px}#system h3.sub{margin:28px 0 10px;font-size:18px}#system .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#system .loop>div{background:#fff;border:1px solid #D9DEE4;border-radius:4px;padding:12px 14px}#system .loop b{display:block;margin-bottom:4px}#system .loop span{font-size:12px;font-weight:600;color:#0B5D63;letter-spacing:.04em;text-transform:uppercase}#system .loop p{margin:0;font-size:15px}#system .ags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#system .ag{background:#fff;border:1px solid #D9DEE4;border-radius:4px;padding:12px 14px}#system .ag b{display:block}#system .ag p{margin:4px 0 6px;font-size:15px}#system .ag small{color:#5C6780;font-size:13px}#system .ag i{font-style:normal;font-size:12px;font-weight:600;color:#0B5D63;border:1px solid #0B5D63;border-radius:3px;padding:0 5px;margin-left:6px}#system .guard{background:#fff;border-left:3px solid #0B5D63;padding:10px 14px;margin-top:12px}#system .guard ul{margin:4px 0 0;padding-left:18px}#system .see{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}@media(max-width:760px){#system .loop{grid-template-columns:1fr 1fr}#system .ags{grid-template-columns:1fr}}</style>
+<p class="lead">An agentic monitoring and evaluation system for the 100 Schools programme. It records every skill class, checks each record against a second source, scores every school and child, and gives each person their next action. Nine AI agents do the reading, drafting and chasing that staff do by hand today.</p>
+<div class="figs">
+<div class="fig"><b>9</b><span>AI agents, 3 in the pilot</span></div>
+<div class="fig"><b>10</b><span>roles, each with its own screen</span></div>
+<div class="fig"><b>25</b><span>modules</span></div>
+<div class="fig"><b>36</b><span>process flows drawn</span></div>
+<div class="fig"><b>6,613</b><span>KoBo observations loaded as history</span></div>
+<div class="fig"><b>3</b><span>scores, never blended</span></div>
 </div>
+<h3 class="sub">How it works</h3>
+<div class="loop">
+<div><span>1 · Collect</span><b>Taps, voice notes, photos</b><p>Artisans, teachers, heads and program managers report from a phone or WhatsApp. Parents reply on WhatsApp.</p></div>
+<div><span>2 · Check</span><b>Two sources for every record</b><p>The head verifies what the artisan reported. A visit checks both. Records that disagree are held for a person.</p></div>
+<div><span>3 · Score</span><b>Ready, Adherence, Results</b><p>Fixed rules turn checked records into three scores for every class, school and child.</p></div>
+<div><span>4 · Act</span><b>An action for each person</b><p>Each role opens a list of what to do next, with the reason and the record behind it.</p></div>
+</div>
+<h3 class="sub">The nine agents</h3>
+<p class="small" style="margin:0 0 10px">Fixed rules produce the scores, the flags and most action items. Agents handle language: they read, draft, ask and summarise.</p>
+<div class="ags"><div class="ag"><b>Intake agent<i>Pilot</i></b><p>Reads voice notes, photos and messages from artisans, heads, teachers and parents. Files each one as a class record, a request or an issue.</p><small>Unclear messages go to the program manager</small></div><div class="ag"><b>Reconciliation agent<i>Pilot</i></b><p>When an artisan and a school disagree about a class, it gathers both reports and the photos, asks each side one question and proposes an outcome.</p><small>The program manager decides</small></div><div class="ag"><b>Insight agent<i>Pilot</i></b><p>Writes the weekly and monthly summaries with reasons. Answers leadership questions with links to the records behind each number.</p><small>It never works out a number itself</small></div><div class="ag"><b>Setup agent</b><p>Turns photos of registers and timetables into class lists and schedules when a school joins.</p><small>The school head confirms</small></div><div class="ag"><b>Lesson plan agent</b><p>Drafts a missing lesson plan from HUHT’s manuals and the teacher’s answers.</p><small>The academic team approves</small></div><div class="ag"><b>Visit agent</b><p>Writes the brief before a visit. Turns the program manager’s voice note into issues and follow-ups after it.</p><small>The program manager confirms</small></div><div class="ag"><b>Outreach agent</b><p>Builds the note for a parent, in Bengali with audio.</p><small>Nothing is sent without approval</small></div><div class="ag"><b>Training planner</b><p>Proposes who needs training on which unit, from children’s results.</p><small>The academic team decides</small></div><div class="ag"><b>Help agent</b><p>Answers questions from artisans, teachers and heads on WhatsApp, such as which unit comes next week.</p><small>Hands over to the program manager when unsure</small></div></div>
+<div class="guard"><b>What no agent can do</b><ul><li>Settle pay or mark a class as held</li><li>Send anything to a parent without a person approving it</li><li>Create a child’s record before the parent says yes</li><li>Change a score or work out a number</li></ul></div>
+<h3 class="sub">Three scores</h3>
 <div class="scores">
 <div class="sc"><div class="dots"><i class="r"></i><i class="a"></i><i class="g"></i><i class="x"></i></div><h3>Ready</h3><p>Is the class ready for its next unit? Result: On track, Watch or Act.</p></div>
 <div class="sc"><div class="dots"><i class="r"></i><i class="a"></i><i class="g"></i><i class="x"></i></div><h3>Adherence</h3><p>Is the school running the programme as planned?</p></div>
@@ -198,6 +212,10 @@ footer.band{border-top:1px solid var(--line);padding-top:20px;padding-bottom:28p
 </div>
 <p class="small" style="margin-top:12px">Each score is red, amber or green. Grey means not enough data. Ready checks five things:</p>
 <ul class="rdy"><li>Artisan trained on the unit</li><li>Lesson plan exists</li><li>Materials in stock</li><li>Toolkit in order</li><li>Class teacher briefed</li></ul>
+
+<h3 class="sub">Where to see it</h3>
+<div class="see"><a class="btn" href="#usecases">Use cases by role</a><a class="btn" href="#prototypes">Prototypes by role</a><a class="btn ghost" href="architecture.html" target="_blank" rel="noopener">Architecture, agents and process flows</a><a class="btn ghost" href="storyboard.html" target="_blank" rel="noopener">Storyboard: one month, screen by screen</a><a class="btn ghost" href="product-brief.pdf" target="_blank" rel="noopener">Product brief</a></div>
+<p class="small" style="margin-top:12px">The system name is not settled. Agent behaviour is a design. None of it is built yet.</p>
 </div></section>
 
 <section class="band alt" id="brief"><div class="wrap">
