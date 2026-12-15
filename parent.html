@@ -1,83 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>HUHT parent view, version 2</title>
-<meta name="claude:search" content="Prototype of a parent's view in a school skills programme. A consent screen with four questions and a summary of one unnamed child's test results and support group. Light theme, phone friendly. The school and scores are real; the wording to parents is an illustration.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
-<style>
-:root{--bg:#F6F7F9;--card:#fff;--ink:#16202E;--muted:#5B6676;--line:#DFE3E9;--brand:#1F3A5F;--ok:#1B7F5A;--warn:#B26A00;--bad:#B3261E;--soft:#EEF2F7;--font:"Inter Variable","Inter",system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14.5px;line-height:1.45}
-h1,h2,h3{margin:0;font-weight:600}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid #4C7BD9;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 16px 0}
-.in{max-width:1120px;margin:0 auto}
-.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.top h1{font-size:22px;margin:2px 0 4px}.top p{margin:0;color:var(--muted);max-width:70ch}
-.sample{display:inline-block;margin-top:8px;font-size:12px;background:#FFF6DB;border:1px solid #EBD58A;border-radius:6px;padding:3px 8px;color:#5E4A00}
-.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto;white-space:nowrap}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;color:var(--muted);font-weight:500}
-.tab[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
-main{max-width:1120px;margin:0 auto;padding:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.kpi b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.kpi span{font-size:12.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.card h2{font-size:16px;margin-bottom:2px}.card .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:500;background:var(--soft);color:var(--brand);white-space:nowrap}
-.pill.ok{background:#E3F4EC;color:var(--ok)}.pill.warn{background:#FFF1D6;color:var(--warn)}.pill.bad{background:#FCE4E2;color:var(--bad)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-ul.plain{margin:0;padding-left:18px}ul.plain li{margin:3px 0}
-.src{font-size:12px;color:var(--muted);margin-top:8px}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font-size:13px}
-.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
-.mask{font-family:ui-monospace,monospace;color:var(--muted)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27348B"><title>HUHT parent view</title><meta name="claude:search" content="Phone app prototype for a parent in a rural school programme: how their child is doing in Bengali and Maths in plain words, skill classes held this month, listening in Bengali, and giving or changing permission for photos, videos and data."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5/600.css"><style>
+:root{--ink:#14213D;--indigo:#27348B;--indigo-d:#1C2566;--mari:#F2A900;--mari-soft:#FFF4D6;--clay:#B4532A;--paddy:#2E7D4F;--madder:#9A2F5B;--bg:#F3F5FA;--card:#fff;--line:#E2E6EF;--muted:#5C6780;--ok:#1F7A4D;--ok-soft:#E4F4EA;--warn:#A15C00;--warn-soft:#FFF0D9;--bad:#B3261E;--bad-soft:#FCE8E6}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:"Source Sans 3 Variable","Source Sans 3","Noto Sans Bengali",system-ui,sans-serif;color:var(--ink);background:var(--indigo-d);font-size:16.5px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p{margin:0}
+.stage{min-height:100%;display:flex;justify-content:center;align-items:stretch}
+.side{display:none}.sbar{display:none}
+.app{width:100%;max-width:440px;background:var(--bg);min-height:100dvh;display:flex;flex-direction:column;position:relative}
+.top{background:var(--indigo);color:#fff;padding:14px 18px 18px}
+.top .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:600;letter-spacing:.02em;font-size:15px;opacity:.9}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}.lang button{border:0;background:none;color:#fff;padding:4px 11px;border-radius:99px;font-size:13px}.lang button[aria-pressed=true]{background:#fff;color:var(--indigo);font-weight:600}
+.who{margin-top:14px;display:flex;align-items:center;gap:12px}.ava{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:600;font-size:17px;flex:0 0 auto}
+.who h1{font-size:19px;font-weight:600;line-height:1.2}.who p{font-size:13.5px;opacity:.85;margin-top:2px}
+.date{font-size:13px;opacity:.8}
+main{flex:1;padding:16px 16px 96px;display:block}
 section[hidden]{display:none}
-</style>
-<header class="top"><div class="in">
-  <div class="eyebrow">HUHT 100 Schools · version 2 prototype</div>
-  <h1>Parent view</h1>
-  <p>What a parent could see about their child. HUHT's sheets hold nothing about parents today, and HUHT has not yet said what consent it takes for photos, video and data. This page shows the two screens that depend on that decision.</p>
-  <span class="sample">The school and the child's scores are real, from HUHT's 2026 baseline. The child is not named. The wording to parents is an illustration.</span>
-  <div class="tabs" role="tablist" id="tabs"></div>
-</div></header>
-<main>
-<section id="consent"><div class="card"><h2>Consent <span class="pill warn">Illustration, not HUHT data</span></h2><p class="sub">Asked once, in Bengali, by the school head or on the phone. A parent can change the answer at any time.</p>
-<div class="scroll"><table id="t-con"></table></div><div class="src">HUHT's Children Consent Form covers safety and liability. It does not mention photos, video or data. Recording a call with a parent needs the parent's yes each time.</div></div></section>
-<section id="child" hidden><div class="kpis" id="k-ch"></div><div class="card"><h2>My child</h2><p class="sub" id="ch-sub"></p><div class="scroll"><table id="t-ch" style="min-width:0"></table></div></div><div class="card"><h2>What a parent would read <span class="pill warn">Illustration, not HUHT data</span></h2><p id="ch-msg" style="max-width:60ch"></p><div class="src">Drafted from the child's record by an agent in plain Bengali, with audio. A teacher approves it before it is sent. Shown here in English.</div></div></section>
-</main>
-<script>
-var DATA={"support": {"school": "Shishu Sadan High School", "rows": [["Child 1", "2", "25%", "Beginner", "47%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Comparing & ordering; Place value; Patterns; Maths vocabulary", "", "", "", ""], ["Child 2", "2", "11%", "Beginner", "38%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Number names; Comparing & ordering; Place value; Patterns; Maths vocabulary", "", "", "", ""], ["Child 3", "2", "36%", "Basic", "41%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing", "Comparing & ordering; Place value; Operations; Patterns; Maths vocabulary", "", "", "", ""], ["Child 4", "2", "21%", "Beginner", "38%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Counting & writing numbers; Comparing & ordering; Place value; Operations; Patterns; Maths vocabulary", "", "", "", ""], ["Child 5", "2", "4%", "Beginner", "31%", "Beginner", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Counting & writing numbers; Comparing & ordering; Place value; Operations; Patterns; Maths vocabulary", "", "", "", ""], ["Child 6", "2", "18%", "Beginner", "50%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Comparing & ordering; Place value; Patterns; Maths vocabulary", "", "", "", ""], ["Child 7", "2", "29%", "Beginner", "59%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Counting & writing numbers; Place value; Patterns", "", "", "", ""], ["Child 8", "4", "37%", "Basic", "59%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Letter & conjunct analysis", "Counting & writing numbers; Place value; Patterns", "", "", "", ""], ["Child 9", "4", "20%", "Beginner", "54%", "Basic", "P1 – Intensive (Bengali + Maths)", "Reading comprehension; Sentence writing; Letter & conjunct analysis", "Number names; Counting & writing numbers; Comparing & ordering; Place value; Patterns", "", "", "", ""], ["Child 10", "2", "21%", "Beginner", "72%", "Proficient", "P2 – Bengali foundational", "Reading comprehension; Sentence writing; Spelling & vocabulary", "Place value; Patterns", "", "", "", ""]]}};
-function el(t,a,x){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.innerHTML=x;return e}
-function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function table(id,head,rows,empty){var t=document.getElementById(id);t.innerHTML="";var tr=el("tr");head.forEach(function(h){tr.appendChild(el("th",h[1]?{class:"n"}:null,h[0]))});t.appendChild(tr);if(!rows.length){var x=el("tr");x.appendChild(el("td",{colspan:head.length},empty||"None."));t.appendChild(x)}rows.forEach(function(r){var x=el("tr");r.forEach(function(c,i){x.appendChild(el("td",head[i][1]?{class:"n"}:null,c))});t.appendChild(x)})}
-function pill(c,x){return '<span class="pill '+c+'">'+esc(x)+'</span>'}
-function kpis(id,a){document.getElementById(id).innerHTML=a.map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("")}
-function key(n){return String(n||"").toLowerCase().replace(/[^a-z]/g,"").slice(0,5)}
-function nk(n){return String(n||"").toLowerCase().replace(/school|vidyalaya|academy|nursery|[^a-z]/g,"").slice(0,9)}
-function num(v){return +v||0}function f(n){return Math.round(n).toLocaleString("en-IN")}
-function tabs(TABS,first){var tb=document.getElementById("tabs");function show(id){TABS.forEach(function(t){document.getElementById(t[0]).hidden=t[0]!==id;document.getElementById("tab-"+t[0]).setAttribute("aria-selected",t[0]===id)})}
-TABS.forEach(function(t){var b=el("button",{class:"tab",role:"tab",id:"tab-"+t[0]},t[1]);b.addEventListener("click",function(){show(t[0]);location.hash=t[0]});tb.appendChild(b)});
-function route(){var h=location.hash.slice(1);show(TABS.some(function(t){return t[0]===h})?h:first)}window.addEventListener("hashchange",route);route()}
-
-table("t-con",[["We ask to"],["Why"],["Parent's answer"]],[["Keep your child's name, class and test results","So the teacher can plan help for your child",'<button class="btn pri">Yes</button> <button class="btn">No</button>'],["Take photos of your child in skill classes","To show that classes were held",'<button class="btn pri">Yes</button> <button class="btn">No</button>'],["Share photos outside HUHT, such as in reports to donors","To show the programme's work",'<button class="btn">Yes</button> <button class="btn pri">No</button>'],["Call or message you about your child","To tell you how your child is doing",'<button class="btn pri">Yes</button> <button class="btn">No</button>']]);
-var S=DATA.support,c=S.rows.filter(function(r){return /P2|P3|P1/.test(r[6])})[0]||S.rows[0];
-kpis("k-ch",[[esc(c[2]),"Bengali score"],[esc(c[4]),"Maths score"],[esc(c[6].split(" –")[0].split(" -")[0]),"support priority"]]);
-document.getElementById("ch-sub").textContent=c[0]+", Grade "+c[1]+", "+S.school+". Baseline assessment, September to October 2026.";
-table("t-ch",[["Item"],["Result"]],[["Bengali",esc(c[2])+" · "+esc(c[3])],["Maths",esc(c[4])+" · "+esc(c[5])],["Support group",esc(c[6])],["Bengali areas to work on",esc(c[7])||"None listed"],["Maths areas to work on",esc(c[8])||"None listed"],["Support started",esc(c[10])||"Not yet"]]);
-document.getElementById("ch-msg").textContent="Your child took the school's Bengali and Maths test in September. In Maths your child is doing "+(/(Proficient|Advanced)/.test(c[5])?"well":"some of the work for the class")+". In Bengali your child "+(/(Proficient|Advanced)/.test(c[3])?"is doing well":"needs more practice")+(c[7]?", mainly in: "+c[7].toLowerCase()+".":".")+" The class teacher will work with your child in a small group and will tell you how it goes.";
-tabs([["consent","Consent"],["child","My child"]],"consent");
-</script>
-</body>
-</html>
+.h{font-size:13px;font-weight:600;color:var(--muted);margin:20px 4px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card+.card{margin-top:10px}
+.hero{background:var(--card);border-radius:10px;padding:18px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,33,61,.06)}
+.hero h2{font-size:21px;font-weight:600;letter-spacing:-.005em;line-height:1.2}.hero .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;padding:10px 14px}
+.btn.pri{background:var(--indigo);border-color:var(--indigo);color:#fff}.btn.pri:active{background:var(--indigo-d)}
+.btn.sm{min-height:40px;width:auto;font-size:14.5px;border-radius:7px;padding:6px 14px}
+.btn.done{background:var(--ok-soft);border-color:var(--ok-soft);color:var(--ok)}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-top:8px}
+.item .t{flex:1;min-width:0}.item b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}.item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.item .ic{color:var(--muted);flex:0 0 auto}.badge .ic,.item .badge .ic{color:inherit}.cover .ic,.ava .ic{color:#fff}
+.item.flag{border-left:4px solid var(--mari)}.item.red{border-left:4px solid var(--bad)}
+.badge{flex:0 0 auto;width:38px;height:38px;border-radius:8px;display:grid;place-items:center}.b-agri{background:#E6F2EA;color:var(--paddy)}.b-pot{background:#F7E9E2;color:var(--clay)}.b-tex{background:#F5E6EC;color:var(--madder)}.b-ind{background:#E9ECF7;color:var(--indigo)}.b-mari{background:var(--mari-soft);color:var(--warn)}.item.red .badge{background:var(--bad-soft);color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px;background:#EEF0F8;color:var(--indigo)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.stamps{display:flex;gap:7px;margin-top:8px}.st{width:32px;height:32px;border-radius:7px;border:1.5px dashed #C3C9D9;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.st.done{border:0;background:var(--ok);color:#fff}.st.today{border:2px solid var(--mari);background:var(--mari-soft);color:var(--ink)}
+.st.sm{width:13px;height:13px;border-width:1.5px;border-radius:3px}.st.sm.done{background:var(--ok)}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#E3E7F0 0);display:grid;place-items:center;flex:0 0 auto}.ring i{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:19px}
+.flex{display:flex;align-items:center;gap:14px}.grow{flex:1;min-width:0}
+.big{font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border:0}.kv span{color:var(--muted)}.kv b{font-weight:600;text-align:right}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:0;font-size:12.5px;color:var(--muted);font-weight:500}.tab[aria-selected=true]{color:var(--indigo);font-weight:600;box-shadow:inset 0 2px 0 var(--indigo)}
+.sheetbg{position:fixed;inset:0;background:rgba(20,33,61,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}.sheetbg.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.grab{width:44px;height:5px;border-radius:9px;background:#D5DAE6;margin:0 auto 12px}.sheet h2{font-size:20px;font-weight:600}.sheet .sub{color:var(--muted);font-size:14px;margin:3px 0 14px}
+.step{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;font-weight:600;font-size:15px;min-height:44px}.opt[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:8px}.media .opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;font-size:13.5px;text-align:center}.media .opt[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.check{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:11px 12px;margin-top:7px;font-size:15px;min-height:48px}.check i{width:24px;height:24px;border-radius:7px;border:2px solid #C3C9D9;flex:0 0 auto;display:grid;place-items:center;color:#fff}.check[aria-pressed=true]{border-color:var(--ok);background:var(--ok-soft)}.check[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:14.5px;z-index:30;max-width:400px;width:calc(100% - 32px);display:none;align-items:center;gap:10px}.toast.on{display:flex}
+.tile{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;width:100%;text-align:left}.cover{width:54px;height:66px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.yn{display:flex;gap:8px;margin-top:10px}.yn .opt{flex:1;text-align:center}
+.bar{height:10px;border-radius:9px;background:#E3E7F0;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--indigo);border-radius:9px}
+.seg{display:flex;background:#E6E9F2;border-radius:8px;padding:3px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;border-radius:6px;padding:8px 6px;font-size:14.5px;font-weight:600;color:var(--muted)}.seg button[aria-pressed=true]{background:#fff;color:var(--indigo);box-shadow:0 1px 2px rgba(20,33,61,.12)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.cal b{font-size:12px;color:var(--muted);text-align:center;font-weight:600;padding-bottom:2px}.cal button,.cal span{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:14px;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}.cal .off{color:#B4BACB;background:none;border-color:transparent}.cal .v{background:#E9ECF7;border-color:#B9C0E4;color:var(--indigo);font-weight:600}.cal .p{background:var(--mari-soft);border-color:#EBCB7A;color:var(--warn);font-weight:600}.cal .sel{outline:2px solid var(--indigo);outline-offset:1px}
+.key{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.yn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.yn:last-of-type{border:0}.yn div{display:flex;gap:6px;flex:none}.yn .opt{min-height:36px;padding:5px 13px;font-size:14px}
+.more{display:none;margin-top:10px}[aria-expanded=true]+.more{display:block}
+.shot{height:120px;border-radius:8px;background:repeating-linear-gradient(0deg,#F4F1E6,#F4F1E6 17px,#D9D3BE 18px);border:1px solid #D9D3BE;display:grid;place-items:center;color:#6B6450;font-size:13.5px;font-weight:600}
+.dc{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 5px;border-radius:6px;background:#E9ECF7;color:var(--indigo);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin:18px 4px 0}
+@media(min-width:900px){body{background:var(--indigo-d)}.stage{align-items:center;gap:56px;padding:28px}.side{display:block;color:#fff;max-width:330px}.side .k{font-size:14px;opacity:.7;font-weight:600}.side h1{font-size:40px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:8px 0 14px}.side p{font-size:17px;opacity:.86;line-height:1.5}.side a{color:#fff;font-size:14.5px;opacity:.8;display:inline-block;margin-top:22px}
+.app{flex:none;width:390px;max-width:390px;min-height:0;height:844px;zoom:var(--z,1);border-radius:52px;overflow:hidden;box-shadow:0 0 0 2px #3A3D46,0 0 0 12px #111318,0 0 0 13.5px #4A4E59,0 40px 90px rgba(0,0,0,.5)}
+.app::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:60}
+.app::after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:#111318;z-index:60}
+.sbar{display:flex;justify-content:space-between;align-items:center;height:52px;padding:6px 30px 0 38px;background:var(--indigo);color:#fff;font-weight:600;font-size:16px;flex:none}.sbar span{display:flex;gap:6px;align-items:center}
+.top{padding-top:8px}.app main{overflow:auto;scrollbar-width:none}.app main::-webkit-scrollbar{display:none}.tabbar,.sheetbg,.toast{position:absolute}.tabbar{left:0;transform:none;max-width:none;padding-bottom:24px}.toast{left:16px;transform:none;bottom:104px}.sheet{max-height:84%;padding-bottom:30px}}
+@media(prefers-reduced-motion:no-preference){.sheetbg.on .sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+</style></head><body><div class="stage"><aside class="side"><div class="k">HUHT 100 Schools</div><h1>Parent view</h1><p>What a parent would see about their own child, in plain words, and where they give permission for photos and video. For a later release.</p><a href="index.html">All screens</a></aside><div class="app"><div class="sbar" aria-hidden="true"><b>9:41</b><span><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3.5" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M24.5 4v4" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg></span></div><header class="top"><div class="r1"><span class="brand">HUHT</span><span class="date">Parent view</span></div><div class="who"><div class="ava"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></div><div><h1>Child 1</h1><p>Class 2 · Shishu Sadan High School</p></div></div></header><main><section id="home"><div class="hero"><span class="chip">September 2026 test</span><h2 style="margin-top:8px">How your child is doing</h2><p class="sub">Your child took the school's Bengali and Maths test. The class teacher has made a plan.</p><button class="btn pri" style="margin-top:14px" id="listen"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Listen in Bengali</button></div><div class="h">Subjects</div><div class="card"><div class="flex" style="justify-content:space-between"><b style="font-weight:600">Maths</b><span class="chip warn">Needs some practice</span></div><p style="font-size:14.5px;color:var(--muted);margin-top:4px">Comparing and ordering numbers, place value, patterns</p></div><div class="card"><div class="flex" style="justify-content:space-between"><b style="font-weight:600">Bengali</b><span class="chip bad">Needs more practice</span></div><p style="font-size:14.5px;color:var(--muted);margin-top:4px">Reading and understanding, writing sentences, spelling</p></div><div class="h">Skill classes this month</div><div class="card"><div class="kv"><span>Agriculture</span><b>Held each week</b></div><div class="kv"><span>Pottery</span><b>Held each week</b></div><div class="kv"><span>Textile</span><b>Held each week</b></div></div><p class="note">An example of what a parent would see. The teacher approves the words before they are sent. This view is for a later release and needs HUHT's decision.</p></section><section id="cons" hidden><div class="hero"><h2>Your permission</h2><p class="sub">You can change your answer at any time.</p><div class="yn"><span>Photos of my child in class</span><div><button class="opt" data-one="c0" aria-pressed="false">Yes</button><button class="opt" data-one="c0" aria-pressed="false">No</button></div></div><div class="yn"><span>Videos of my child reading</span><div><button class="opt" data-one="c1" aria-pressed="false">Yes</button><button class="opt" data-one="c1" aria-pressed="false">No</button></div></div><div class="yn"><span>Sharing my child's results with HUHT</span><div><button class="opt" data-one="c2" aria-pressed="false">Yes</button><button class="opt" data-one="c2" aria-pressed="false">No</button></div></div><button class="btn pri" id="csave" style="margin-top:14px"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Save my answer</button></div><p class="note">HUHT keeps a photo or video of your child only if you say yes here.</p></section></main><nav class="tabbar" aria-label="Sections"><button class="tab" data-t="home" aria-selected="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg><span data-i="home">My child</span></button><button class="tab" data-t="cons" aria-selected="false"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="cons">Permission</span></button></nav><div class="toast" id="toast" role="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0"/><circle cx="12" cy="20" r="1"/></svg><span></span></div></div></div><script>
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function show(id){$$("main>section").forEach(function(s){s.hidden=s.id!==id});$$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.t===id?"true":"false")});$("main").scrollTop=0;window.scrollTo(0,0)}
+$$(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.t)})});
+function sheet(id){$$(".sheetbg").forEach(function(s){s.classList.remove("on")});if(id){var s=$("#"+id);s.classList.add("on");var f=$("button,[tabindex]",s);if(f)f.focus()}}
+$$(".sheetbg").forEach(function(s){s.addEventListener("click",function(e){if(e.target===s)sheet()})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")sheet()});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-toggle]");if(b){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")}var o=e.target.closest("[data-open]");if(o)sheet(o.dataset.open);var g=e.target.closest("[data-go]");if(g){sheet();show(g.dataset.go)}var c=e.target.closest("[data-close]");if(c)sheet();var x=e.target.closest("[data-expand]");if(x)x.setAttribute("aria-expanded",x.getAttribute("aria-expanded")==="true"?"false":"true");var o1=e.target.closest("[data-one]");if(o1){$$('[data-one="'+o1.dataset.one+'"]').forEach(function(q){q.setAttribute("aria-pressed",q===o1?"true":"false")})}});
+function fit(){document.documentElement.style.setProperty('--z',Math.min(1,(window.innerHeight-44)/870).toFixed(3))}fit();window.addEventListener('resize',fit);
+var tt;function toast(m){var t=$("#toast");t.lastElementChild.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},3600)}
+$("#listen").addEventListener("click",function(){toast("The Bengali audio would play here.")});$("#csave").addEventListener("click",function(){this.className="btn done";this.textContent="Saved";toast("Your answer is saved.")});</script></body></html>
